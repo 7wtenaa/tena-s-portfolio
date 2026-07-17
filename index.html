@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qistina Batrisyia (Tena) | Creative Multimedia Portfolio</title>
+  
+  <!-- Fonts: Cormorant Garamond, Allura, Poppins, and Special Elite (typewriter style for the retro-boutique menu vibe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@200;300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for clean, elegant icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Palette inspired by chic.jpeg & design specifications */
+      --color-blush: #F3D5E1;
+      --color-taupe: #9A7A61;
+      --color-cream: #F9F2DF;
+      --color-pastel: #EDC2D5;
+      --color-chocolate: #6A4B34;
+      --color-white: #FFFFFF;
+      
+      /* Typography */
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-logo: 'Allura', cursive;
+      --font-body: 'Poppins', sans-serif;
+      --font-typewriter: 'Special Elite', monospace;
+      
+      /* Design Tokens matching the vintage boutique style of chic.jpeg */
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 50px;
+      --transition-editorial: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      --border-chic: 2px solid #6A4B34;
+      --shadow-chic: 0 12px 30px rgba(106, 75, 52, 0.08);
+      --shadow-hover: 0 20px 45px rgba(106, 75, 52, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Vertical pink & white stripe background directly modeled on chic.jpeg */
+    body {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FFF0F5 0px,
+        #FFF0F5 45px,
+        #FFFFFF 45px,
+        #FFFFFF 90px
+      );
+      color: var(--color-chocolate);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-chocolate);
+      font-weight: 500;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-editorial);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Boutique stamp seal style inspired by Whisk & Whimsey logo in chic.jpeg */
+    .chic-stamp {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px dashed var(--color-chocolate);
+      background-color: var(--color-pastel);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(106, 75, 52, 0.1);
+      font-family: var(--font-typewriter);
+      font-size: 0.65rem;
+      color: var(--color-chocolate);
+      padding: 10px;
+      text-transform: uppercase;
+      z-index: 10;
+      animation: slowSpin 30s linear infinite;
+      cursor: pointer;
+    }
+
+    .chic-stamp::after {
+      content: "✦";
+      display: block;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Starburst Retro price tags from chic.jpeg */
+    .starburst-badge {
+      position: absolute;
+      background-color: var(--color-pastel);
+      color: var(--color-chocolate);
+      font-family: var(--font-typewriter);
+      font-size: 0.8rem;
+      padding: 10px 14px;
+      clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 
+        79% 91%, 50% 70%, 21% 91%, 32% 57%, 
+        2% 35%, 39% 35%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      width: 75px;
+      height: 75px;
+      z-index: 12;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transform: rotate(-10deg);
+      transition: var(--transition-editorial);
+    }
+
+    .starburst-badge:hover {
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    /* Calligraphy highlights matching "Our fav DUOS" or "We fit your DIET" from chic.jpeg */
+    .highlight-script {
+      font-family: var(--font-logo);
+      font-size: 3.5rem;
+      color: var(--color-taupe);
+      line-height: 0.4;
+      display: inline-block;
+      margin-right: 10px;
+      transform: translateY(10px);
+    }
+
+    /* Header & Navbar styling with clean board limits */
+    .header {
+      position: fixed;
+      top: 20px;
+      left: 5%;
+      width: 90%;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      background-color: rgba(249, 242, 223, 0.95);
+      backdrop-filter: blur(8px);
+      border: var(--border-chic);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-chic);
+      transition: var(--transition-editorial);
+    }
+
+    .header.scrolled {
+      top: 0;
+      width: 100%;
+      left: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 0.8rem 5%;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: var(--font-logo);
+      font-size: 2.5rem;
+      color: var(--color-chocolate);
+      line-height: 1;
+      font-weight: normal;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 0.8rem;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+      color: var(--color-chocolate);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-taupe);
+      transition: var(--transition-editorial);
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-chocolate);
+      margin: 6px 0;
+      transition: var(--transition-editorial);
+    }
+
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    /* Container & Core Layout rules */
+    section {
+      padding: 8rem 5% 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Scrapbook Content Box / Panel (styled precisely like the cards in chic.jpeg) */
+    .chic-panel {
+      background-color: var(--color-cream);
+      border: var(--border-chic);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-chic);
+      padding: 3.5rem;
+      position: relative;
+      overflow: visible;
+      margin-bottom: 3rem;
+    }
+
+    /* Handdrawn style SVG connectors mimicking layout indicators in chic.jpeg */
+    .chic-connector {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Fade Scroll Hooks */
+    .fade-up-init {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up-init.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Elegant Pill Buttons with hand-crafted appeal */
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition-editorial);
+      position: relative;
+      overflow: hidden;
+      border: var(--border-chic);
+      box-shadow: 0 4px 10px rgba(106,75,52,0.15);
+    }
+
+    .btn-primary {
+      background-color: var(--color-chocolate);
+      color: var(--color-cream);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-taupe);
+      color: var(--color-cream);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-cream);
+      color: var(--color-chocolate);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-chocolate);
+      color: var(--color-cream);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Hero layout adapting chic.jpeg details */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-top: 10rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-taupe);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 4vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title span.curating-line {
+      display: block;
+      font-family: var(--font-logo);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      color: var(--color-taupe);
+      margin-top: 0.2rem;
+      text-transform: none;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--color-chocolate);
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Elegant framing layout modeled from the circular badge formats in chic.jpeg */
+    .hero-frame {
+      width: 340px;
+      height: 440px;
+      border-radius: 170px 170px 24px 24px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      border: var(--border-chic);
+      box-shadow: var(--shadow-chic);
+      background-color: var(--color-white);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--transition-editorial);
+    }
+
+    .hero-frame:hover .hero-image {
+      transform: scale(1.05);
+    }
+
+    .hero-handwritten-note {
+      position: absolute;
+      bottom: -20px;
+      left: -30px;
+      background: var(--color-pastel);
+      border: var(--border-chic);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transform: rotate(-5deg);
+      font-family: var(--font-typewriter);
+      font-size: 0.75rem;
+      z-index: 5;
+    }
+
+    /* About Me Section Layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-image-card {
+      width: 100%;
+      height: 460px;
+      border-radius: 50% 50% var(--radius-lg) var(--radius-lg);
+      overflow: hidden;
+      border: var(--border-chic);
+      box-shadow: var(--shadow-chic);
+    }
+
+    .about-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-quote {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--color-chocolate);
+      line-height: 1.4;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--color-chocolate);
+    }
+
+    .about-signature {
+      font-family: var(--font-logo);
+      font-size: 3rem;
+      color: var(--color-taupe);
+      margin-top: 1.5rem;
+    }
+
+    /* Section Headers */
+    .sec-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .sec-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-taupe);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .sec-title {
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 300;
+    }
+
+    /* Skills display resembling boutique menu items with handdrawn accents */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .skill-card {
+      background-color: var(--color-white);
+      border: var(--border-chic);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      transition: var(--transition-editorial);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-chic);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-icon {
+      font-size: 2.2rem;
+      color: var(--color-taupe);
+      margin-bottom: 1.5rem;
+      background-color: var(--color-cream);
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: var(--border-chic);
+    }
+
+    .skill-title {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      font-family: var(--font-heading);
+    }
+
+    .skill-list {
+      list-style: none;
+      width: 100%;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--color-chocolate);
+    }
+
+    .skill-item-annotation {
+      font-family: var(--font-typewriter);
+      font-size: 0.7rem;
+      color: var(--color-taupe);
+      margin-left: 5px;
+    }
+
+    .skill-item i {
+      font-size: 0.6rem;
+      color: var(--color-pastel);
+    }
+
+    /* Portfolio filter buttons with a nostalgic post label feeling */
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--color-white);
+      border: var(--border-chic);
+      padding: 0.7rem 1.8rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      color: var(--color-chocolate);
+      transition: var(--transition-editorial);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--color-chocolate);
+      color: var(--color-cream);
+    }
+
+    /* Project card styled like boutique menu entries */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+    }
+
+    .project-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: var(--border-chic);
+      overflow: visible;
+      transition: var(--transition-editorial);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    .project-image-box {
+      position: relative;
+      height: 280px;
+      margin: 15px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: var(--border-chic);
+      background-color: var(--color-cream);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(106, 75, 52, 0.5);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-editorial);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.05);
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-meta {
+      padding: 1.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-category {
+      font-family: var(--font-typewriter);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--color-taupe);
+      margin-bottom: 0.6rem;
+      font-weight: bold;
+    }
+
+    .project-title {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-family: var(--font-heading);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--color-chocolate);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    /* Interactive Contact block resembling the bottom menu in chic.jpeg */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-info-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .contact-detail-list {
+      margin: 2.5rem 0;
+      list-style: none;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item-icon {
+      font-size: 1.1rem;
+      color: var(--color-taupe);
+      margin-top: 3px;
+    }
+
+    .contact-item-label {
+      font-family: var(--font-typewriter);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--color-taupe);
+      display: block;
+    }
+
+    .contact-item-value {
+      font-size: 1rem;
+      font-family: var(--font-body);
+      color: var(--color-chocolate);
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: var(--border-chic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-chocolate);
+      background-color: var(--color-white);
+      transition: var(--transition-editorial);
+    }
+
+    .social-icon-btn:hover {
+      background-color: var(--color-blush);
+      transform: translateY(-3px) rotate(8deg);
+    }
+
+    /* Contact Form styling */
+    .contact-form-group {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      font-family: var(--font-typewriter);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--color-chocolate);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--color-white);
+      border: var(--border-chic);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-chocolate);
+      transition: var(--transition-editorial);
+    }
+
+    .form-control:focus {
+      outline: none;
+      background-color: var(--color-cream);
+      box-shadow: 0 4px 15px rgba(106, 75, 52, 0.05);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* Success notification */
+    .form-notification {
+      display: none;
+      background-color: var(--color-pastel);
+      border: var(--border-chic);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      margin-top: 1.5rem;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Elegant, decorative divider lines resembling chic.jpeg */
+    .divider-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 5rem auto;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .divider-line::before, .divider-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      border-top: 1px dashed var(--color-chocolate);
+    }
+
+    .divider-sparkle {
+      color: var(--color-chocolate);
+      margin: 0 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Footer structure mimicking bottom labels */
+    .footer {
+      background-color: var(--color-cream);
+      padding: 6rem 5% 4rem;
+      border-top: var(--border-chic);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-logo);
+      font-size: 3.5rem;
+      color: var(--color-chocolate);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+      list-style: none;
+    }
+
+    .footer-nav-link {
+      font-family: var(--font-typewriter);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--color-chocolate);
+    }
+
+    .footer-nav-link:hover {
+      color: var(--color-taupe);
+    }
+
+    .footer-divider {
+      width: 100%;
+      max-width: 250px;
+      height: 1px;
+      border-top: 1px dashed var(--color-chocolate);
+      margin-bottom: 2rem;
+    }
+
+    .footer-info {
+      font-family: var(--font-typewriter);
+      font-size: 0.75rem;
+      color: var(--color-taupe);
+    }
+
+    /* Back to Top button styled like a vintage stamp button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--color-chocolate);
+      color: var(--color-cream);
+      border: var(--border-chic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-editorial);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top-btn:hover {
+      background-color: var(--color-pastel);
+      color: var(--color-chocolate);
+      transform: translateY(-5px) rotate(360deg);
+    }
+
+    /* SCREEN ADAPTABILITY & RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1024px) {
+      section {
+        padding: 6rem 5% 4rem;
+      }
+
+      .hero {
+        padding-top: 8rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        text-align: center;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-image-wrapper {
+        order: -1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      .about-visual {
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-image-card {
+        max-width: 400px;
+        height: 400px;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        /* Smaller stripes on mobile for readability */
+        background-image: repeating-linear-gradient(
+          90deg,
+          #FFF0F5 0px,
+          #FFF0F5 25px,
+          #FFFFFF 25px,
+          #FFFFFF 50px
+        );
+      }
+
+      .header {
+        padding: 0.8rem 1.5rem;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--color-cream);
+        box-shadow: -10px 0 40px rgba(106, 75, 52, 0.15);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: var(--transition-editorial);
+        z-index: 1050;
+        border-left: var(--border-chic);
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .chic-panel {
+        padding: 2rem;
+      }
+
+      .hero-frame {
+        width: 260px;
+        height: 360px;
+      }
+
+      .chic-stamp {
+        width: 90px;
+        height: 90px;
+        font-size: 0.55rem;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating interactive decoration elements inspired by chic.jpeg -->
+  <!-- STARBURSTS & BADGES -->
+  <div class="starburst-badge" style="top: 15%; left: 3%;">Arts ✦</div>
+  <div class="starburst-badge" style="top: 75%; right: 4%; transform: rotate(12deg); background-color: var(--color-cream);">NEW</div>
+
+  <!-- SVG Curving line connectors inspired by connecting illustrations in chic.jpeg -->
+  <svg class="chic-connector" style="top: 30%; left: 10%; width: 250px; height: 180px;" viewBox="0 0 250 180">
+    <path d="M10,10 Q120,150 240,40" fill="none" stroke="#6A4B34" stroke-width="2" stroke-dasharray="6,4"/>
+    <polygon points="240,40 230,35 235,48" fill="#6A4B34" />
+  </svg>
+
+  <svg class="chic-connector" style="top: 60%; right: 5%; width: 200px; height: 200px;" viewBox="0 0 200 200">
+    <path d="M190,10 C100,50 80,150 10,180" fill="none" stroke="#6A4B34" stroke-width="1.5" stroke-dasharray="5,5"/>
+    <circle cx="190" cy="10" r="4" fill="#6A4B34" />
+  </svg>
+
+  <!-- Header / Navigation Bar -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#home" class="logo">Tena</a>
+      
+      <button class="hamburger" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">My Traits</a></li>
+        <li><a href="#portfolio" class="nav-link">My Works</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="chic-panel" style="width: 100%;">
+      <!-- Rotating Seal Stamp like the drink tags in chic.jpeg -->
+      <div class="chic-stamp" style="top: -45px; right: 40px;">
+        Creative<br>Atelier
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-content fade-up-init">
+          <span class="hero-subtitle">✦ Creative Multimedia Student</span>
+          <h1 class="hero-title">
+            <span class="highlight-script">Hello, I'm</span><br>Qistina Batrisyia
+            <span class="curating-line">Creative & Cozy Art</span>
+          </h1>
+          <p class="hero-desc">
+            A creative multimedia student who loves designing and drawing with arts. I specialize in designing gorgeous spaces, illustration curation, and crafting layouts.
+          </p>
+          <div class="btn-group">
+            <a href="#portfolio" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+        
+        <div class="hero-image-wrapper fade-up-init" style="transition-delay: 0.2s;">
+          <div class="hero-frame">
+            <img 
+              src="cute.jpeg"
+              alt="Creative portrait placeholder of Qistina" 
+              class="hero-image"
+              onerror="this.src='https://placehold.co/400x500/F3D5E1/6A4B34?text=Qistina'"
+            >
+          </div>
+          <div class="hero-handwritten-note">
+            <span>✨ Tena's Space</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elegant dashed separator -->
+  <div class="divider-line">
+    <span class="divider-sparkle">✦ ✧ ✦</span>
+  </div>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <div class="sec-header fade-up-init">
+      <span class="sec-subtitle">The Vision</span>
+      <h2 class="sec-title">What Drives My Artistry</h2>
+    </div>
+
+    <div class="chic-panel">
+      <div class="about-grid">
+        <div class="about-visual fade-up-init">
+          <div class="about-image-card">
+            <!-- This is easily customizable by user with her own drawing/photo -->
+            <img 
+              src="artt.jpeg" 
+              alt="Aesthetic workspace layout" 
+              class="about-image"
+              onerror="this.src='https://placehold.co/400x500/9A7A61/F9F2DF?text=My+Vibe'"
+            >
+          </div>
+          <!-- Tiny floating scrapbook note -->
+          <div class="hero-handwritten-note" style="bottom: 10px; right: -20px; left: auto; background-color: var(--color-cream); transform: rotate(4deg);">
+            <span>"Crafted with love"</span>
+          </div>
+        </div>
+
+        <div class="about-text fade-up-init" style="transition-delay: 0.15s;">
+          <h3 class="about-quote">"Art is not what you see, but what you make others see."</h3>
+          <p>
+            I love to do <strong>graphic design</strong> and <strong>drawing</strong>! I specialize in sketching cozy <strong>2D characters</strong>, drawing cute <strong>anime-inspired figures</strong>, and creating artworks with comforting, soft vibes. I'm highly active in digital art communities, exploring sweet palettes, nostalgic settings, and gentle details.
+          </p>
+          <p>
+            As a Creative Multimedia student, I blend physical paper aesthetics with smooth digital media layouts. I always strive to make things look sweet, balanced, and visually satisfying—matching the delicate vibe of high-end bakery menus, beautiful anime art, and boutique prints.
+          </p>
+          <div class="about-signature">Tena</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elegant divider -->
+  <div class="divider-line">
+    <span class="divider-sparkle">✦ ✧ ✦</span>
+  </div>
+
+  <!-- Skills & Traits Section -->
+  <section id="skills">
+    <div class="sec-header fade-up-init">
+      <span class="sec-subtitle">The Specialties</span>
+      <h2 class="sec-title">My Craft & Design Mindset</h2>
+    </div>
+
+    <div class="skills-grid">
+      <!-- Skill Card 1: Drawing & Graphic Design with 2D/Anime update -->
+      <div class="skill-card fade-up-init">
+        <div class="skill-icon">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <h3 class="skill-title">Graphic & Drawing</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Layout Design <span class="skill-item-annotation">Chic</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> 2D Anime Drawing <span class="skill-item-annotation">Soft Vibe</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Character Design <span class="skill-item-annotation">Cozy</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Typography Pairings <span class="skill-item-annotation">Elite</span></li>
+        </ul>
+      </div>
+
+      <!-- Skill Card 2: Multimedia & Video Editing -->
+      <div class="skill-card fade-up-init" style="transition-delay: 0.1s;">
+        <div class="skill-icon">
+          <i class="fa-solid fa-film"></i>
+        </div>
+        <h3 class="skill-title">Multimedia & Video</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Video Editing <span class="skill-item-annotation">Cinematic</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Audio Post-Cut <span class="skill-item-annotation">Clean</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Keyframe Motion <span class="skill-item-annotation">Fluid</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Storyboard Concepts <span class="skill-item-annotation">Creative</span></li>
+        </ul>
+      </div>
+
+      <!-- Skill Card 3: Personality Traits -->
+      <div class="skill-card fade-up-init" style="transition-delay: 0.2s;">
+        <div class="skill-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h3 class="skill-title">My Quirks</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Perfectionist Tendencies <span class="skill-item-annotation">100%</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Obsessed with Alignment <span class="skill-item-annotation">Symmetric</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> High OCD-level Precision <span class="skill-item-annotation">Ultra-Detail</span></li>
+          <li class="skill-item"><i class="fa-solid fa-sparkles"></i> Grid Harmony <span class="skill-item-annotation">Obsessive</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elegant divider -->
+  <div class="divider-line">
+    <span class="divider-sparkle">✦ ✧ ✦</span>
+  </div>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio">
+    <!-- Starburst badge layered in portfolio section -->
+    <div class="starburst-badge" style="bottom: 12%; left: 4%; transform: rotate(-15deg); background-color: var(--color-pastel);">TENA</div>
+
+    <div class="sec-header fade-up-init">
+      <span class="sec-subtitle">The Exhibition</span>
+      <h2 class="sec-title">My Graphic Designs & Artworks</h2>
+    </div>
+
+    <!-- Retro Interactive Filters -->
+    <div class="portfolio-filters fade-up-init">
+      <button class="filter-btn active" data-filter="all">All Creations</button>
+      <button class="filter-btn" data-filter="graphic">Graphic Design</button>
+      <button class="filter-btn" data-filter="artwork">Artworks & Drawing</button>
+    </div>
+
+    <!-- Portfolio Cards Grid -->
+    <div class="portfolio-grid">
+      <!-- Graphic Project 1 -->
+      <div class="project-card fade-up-init" data-category="graphic">
+        <div class="project-image-box">
+          <img 
+            src="mellomoridubaichewy.jpeg" 
+            alt="Graphic design composition illustration" 
+            class="project-image"
+            onerror="this.src='https://placehold.co/400x300/EDC2D5/6A4B34?text=Graphic+Design+1'"
+          >
+          <div class="project-overlay">
+            <span class="btn btn-secondary">Preview Layout</span>
+          </div>
+        </div>
+        <div class="project-meta">
+          <span class="project-category">✦ Graphic Design / Brand</span>
+          <h3 class="project-title">Editorial Identity Concept</h3>
+          <p class="project-desc">A premium layout design featuring cohesive color curation and custom vector margins inspired by luxury stationery brands.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Detail Spec</span>
+            <span style="font-family: var(--font-typewriter); font-size: 0.8rem;">$3.50 / Art</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artwork Project 1: Soft 2D Character Commission -->
+      <div class="project-card fade-up-init" data-category="artwork" style="transition-delay: 0.1s;">
+        <div class="project-image-box">
+          <img 
+            src="artsy.jpeg" 
+            alt="Soft pastel anime character digital drawing illustration" 
+            class="project-image"
+            onerror="this.src='https://placehold.co/400x300/F3D5E1/6A4B34?text=Anime+Art'"
+          >
+          <div class="project-overlay">
+            <span class="btn btn-secondary">Preview Canvas</span>
+          </div>
+        </div>
+        <div class="project-meta">
+          <span class="project-category">✦ 2D Illustration / Anime Art</span>
+          <h3 class="project-title">Soft-Vibe 2D Character commission</h3>
+          <p class="project-desc">Custom aesthetic character illustration designed with warm pastel hues, cozy outfits, and delicate lighting for online community enthusiasts.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Detail Spec</span>
+            <span style="font-family: var(--font-typewriter); font-size: 0.8rem;">$2.10 / Sketch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graphic Project 2 (Video/Motion edit) -->
+      <div class="project-card fade-up-init" data-category="graphic" style="transition-delay: 0.2s;">
+        <div class="project-image-box">
+          <img 
+            src="makeup.jpeg" 
+            alt="Video design editor screen composition" 
+            class="project-image"
+            onerror="this.src='https://placehold.co/400x300/9A7A61/F9F2DF?text=Video+Design'"
+          >
+          <div class="project-overlay">
+            <span class="btn btn-secondary">Play Clip</span>
+          </div>
+        </div>
+        <div class="project-meta">
+          <span class="project-category">✦ Multimedia / Video Cut</span>
+          <h3 class="project-title">Vintage Aesthetic Reel</h3>
+          <p class="project-desc">An editorial promotional cut showcasing soft transitions, retro filter styling, and pristine audio pacing.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Detail Spec</span>
+            <span style="font-family: var(--font-typewriter); font-size: 0.8rem;">$4.00 / Edit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artwork Project 2: Dreamy Anime Scenery Study -->
+      <div class="project-card fade-up-init" data-category="artwork" style="transition-delay: 0.3s;">
+        <div class="project-image-box">
+          <img 
+            src="lawa.jpeg" 
+            alt="Dreamy soft vibe anime scenery color study" 
+            class="project-image"
+            onerror="this.src='https://placehold.co/400x300/F9F2DF/6A4B34?text=Manga+Color+Study'"
+          >
+          <div class="project-overlay">
+            <span class="btn btn-secondary">Preview Canvas</span>
+          </div>
+        </div>
+        <div class="project-meta">
+          <span class="project-category">✦ Art Study / 2D Scenery</span>
+          <h3 class="project-title">Dreamy Lofi-Vibe Color Study</h3>
+          <p class="project-desc">An environment illustration showcasing nostalgic skies, cozy bedroom settings, and gentle 2D silhouettes for community streams.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.7rem;">Detail Spec</span>
+            <span style="font-family: var(--font-typewriter); font-size: 0.8rem;">$2.50 / Art</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elegant divider -->
+  <div class="divider-line">
+    <span class="divider-sparkle">✦ ✧ ✦</span>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="sec-header fade-up-init">
+      <span class="sec-subtitle">The Inquiry</span>
+      <h2 class="sec-title">Let's Craft Magic Together</h2>
+    </div>
+
+    <div class="chic-panel fade-up-init">
+      <!-- Starburst badge inside contact panel -->
+      <div class="chic-stamp" style="top: -30px; left: 30px; background-color: var(--color-cream);">
+        Creative<br>Desk
+      </div>
+
+      <div class="contact-wrapper">
+        <!-- Contact Info Left Column -->
+        <div class="contact-info-block">
+          <div>
+            <h3 class="font-editorial" style="font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 1.5rem;">Reach Out</h3>
+            <p>If you have an exciting graphic design brief, illustration requests, video editing jobs, or just want to discuss arts, leave a note!</p>
+            
+            <ul class="contact-detail-list">
+              <li class="contact-detail-item">
+                <i class="fa-solid fa-paper-plane contact-item-icon"></i>
+                <div>
+                  <span class="contact-item-label">Direct Mail</span>
+                  <span class="contact-item-value">qstenaaa@gmail.com</span>
+                </div>
+              </li>
+              <li class="contact-detail-item">
+                <i class="fa-solid fa-compass contact-item-icon"></i>
+                <div>
+                  <span class="contact-item-label">Location / Studio</span>
+                  <span class="contact-item-value">Kuala Lumpur, Malaysia</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-socials">
+            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Form Right Column -->
+        <div class="contact-form-container">
+          <form id="portfolio-contact-form" onsubmit="event.preventDefault();">
+            <div class="contact-form-group">
+              <label for="user-name" class="form-label">Name / Company</label>
+              <input type="text" id="user-name" class="form-control" placeholder="Your Name" required>
+            </div>
+
+            <div class="contact-form-group">
+              <label for="user-email" class="form-label">Email Address</label>
+              <input type="email" id="user-email" class="form-control" placeholder="yourname@domain.com" required>
+            </div>
+
+            <div class="contact-form-group">
+              <label for="user-message" class="form-label">Project Brief & Details</label>
+              <textarea id="user-message" class="form-control" placeholder="Share your vision, color goals, or design parameters with me..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Brief</button>
+            
+            <!-- Success Toast notification -->
+            <div id="form-success-box" class="form-notification">
+              <h4 style="font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-chocolate); margin-bottom: 0.5rem;">✦ Dispatch Successful</h4>
+              <p style="font-size: 0.85rem; margin: 0;">Your email dispatch was safely queued! Tena will get back to you personally within 24 hours.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">Tena</div>
+      <ul class="footer-nav">
+        <li><a href="#home" class="footer-nav-link">Home</a></li>
+        <li><a href="#about" class="footer-nav-link">About</a></li>
+        <li><a href="#skills" class="footer-nav-link">My Traits</a></li>
+        <li><a href="#portfolio" class="footer-nav-link">My Works</a></li>
+        <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+      </ul>
+      <div class="footer-divider"></div>
+      <div class="footer-info">
+        &copy; 2026 Qistina Batrisyia. All rights reserved. Crafting sweet graphic designs & artworks for local & global brands.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Back To Top Button styled as decorative stamp -->
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Go to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Mobile Menu / Hamburger Toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      function toggleMenu() {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+        document.body.style.overflow = navMenu.classList.contains("active") ? "hidden" : "auto";
+      }
+
+      hamburger.addEventListener("click", toggleMenu);
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          if (navMenu.classList.contains("active")) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // 2. Sticky Navbar Trigger
+      const header = document.querySelector(".header");
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+
+        // Show back to top button
+        if (window.scrollY > window.innerHeight / 2) {
+          scrollTopBtn.classList.add("visible");
+        } else {
+          scrollTopBtn.classList.remove("visible");
+        }
+        
+        highlightActiveSection();
+      });
+
+      // Smooth scroll to top
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      });
+
+      // 3. Highlight current section in navbar
+      const sections = document.querySelectorAll("section");
+      
+      function highlightActiveSection() {
+        let activeId = "";
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          if (window.scrollY >= sectionTop - 180) {
+            activeId = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${activeId}`) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      // 4. Custom intersection fade effects on scroll
+      const fadeElements = document.querySelectorAll(".fade-up-init");
+      
+      const observerOptions = {
+        threshold: 0.05,
+        rootMargin: "0px 0px -40px 0px"
+      };
+
+      const fadeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      fadeElements.forEach(el => {
+        fadeObserver.observe(el);
+      });
+
+      // 5. Retro Portfolio Filtering for Graphics & Drawings
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filterValue = btn.getAttribute("data-filter");
+
+          projectCards.forEach(card => {
+            const cardCategory = card.getAttribute("data-category");
+            
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95)";
+            
+            setTimeout(() => {
+              if (filterValue === "all" || cardCategory === filterValue) {
+                card.style.display = "flex";
+                setTimeout(() => {
+                  card.style.opacity = "1";
+                  card.style.transform = "scale(1)";
+                }, 50);
+              } else {
+                card.style.display = "none";
+              }
+            }, 300);
+          });
+        });
+      });
+
+      // 6. Contact Desk form simulator
+      const contactForm = document.getElementById("portfolio-contact-form");
+      const successBox = document.getElementById("form-success-box");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        successBox.style.display = "block";
+        contactForm.reset();
+        
+        setTimeout(() => {
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      });
+    });
+  </script>
+</body>
+</html>
